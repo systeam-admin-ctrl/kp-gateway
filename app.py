@@ -64,7 +64,7 @@ def pace(p):
 def call(p, key, body):
     base, model, kind, _ = PROV[p]
     if kind == "chat":
-        url = base + "/chat/completions"
+        url = (base + "/v1/chat/completions") if p == "sarvam" else (base + "/chat/completions")
         m = body.get("model") or ""
         body["model"] = m if "/" in m else model
         if p == "sarvam":
