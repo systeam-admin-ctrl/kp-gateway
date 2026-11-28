@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: kp
+    runtime: python
+    plan: free
+    buildCommand: "echo skip"
+    startCommand: "python app.py"
+    envVars:
+      - key: SERVICE_KEY
+        sync: false
